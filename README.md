@@ -1,5 +1,7 @@
 # TradeLens
 
+> Illuminating the market through data and AI.
+
 A production-grade stock market data pipeline and visualization platform.
 
 ## 🏗️ Architecture
