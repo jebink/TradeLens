@@ -1,0 +1,16 @@
+{
+  "name": "tradelens",
+  "version": "1.0.0",
+  "description": "TradeLens - Stock Market Dashboard with Technical Analysis",
+  "private": true,
+  "scripts": {
+    "start": "gulp start",
+    "dev": "gulp start",
+    "build": "npm run build:api && npm run build:web",
+    "build:api": "cd apps/api && npm run build",
+    "build:web": "cd apps/web && npm run build"
+  },
+  "devDependencies": {
+    "gulp": "^5.0.0"
+  }
+}
