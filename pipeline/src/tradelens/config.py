@@ -2,6 +2,21 @@
 
 import os
 from dataclasses import dataclass
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# Load .env file from project root or pipeline directory
+_project_root = Path(__file__).parent.parent.parent.parent.parent  # TradeLens root
+_pipeline_root = Path(__file__).parent.parent.parent  # pipeline root
+
+# Try to load .env from multiple locations
+for env_path in [_project_root / ".env", _pipeline_root / ".env", Path.cwd() / ".env"]:
+    if env_path.exists():
+        load_dotenv(env_path)
+        break
+else:
+    load_dotenv()  # Try default locations
 
 
 @dataclass
@@ -24,6 +39,24 @@ class ClickHouseConfig:
             password=os.getenv("CLICKHOUSE_PASSWORD", ""),
             database=os.getenv("CLICKHOUSE_DB", "default"),
         )
+
+
+@dataclass
+class GrowwConfig:
+    """Groww Trade API configuration."""
+
+    api_token: str = ""
+
+    @classmethod
+    def from_env(cls) -> "GrowwConfig":
+        """Create config from environment variables."""
+        return cls(
+            api_token=os.getenv("GROWW_API_TOKEN", ""),
+        )
+
+    def is_configured(self) -> bool:
+        """Check if API token is configured."""
+        return bool(self.api_token and self.api_token != "your_groww_api_token")
 
 
 # Market suffix mappings for Yahoo Finance

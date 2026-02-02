@@ -34,7 +34,7 @@ cd apps/api && npm install
 cd apps/web && npm install
 
 # Python Pipeline
-cd pipeline && pip install -e .
+cd pipeline && pip install -e
 ```
 
 ### 2. Configure Environment
